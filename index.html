@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JobTrackr — Application Tracker</title>
+
+  <!-- Tailwind CSS + DaisyUI -->
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="min-h-screen bg-base-300 font-sans">
+
+  <!-- ── Navbar ── -->
+  <div class="navbar sticky top-0 z-50 bg-base-300/80 backdrop-blur-md border-b border-base-content/10 px-6 shadow-sm">
+    <div class="flex-1 flex items-center gap-3">
+      <span class="w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_2px] shadow-primary/60"></span>
+      <span class="navbar-brand font-extrabold text-lg text-primary tracking-tight" style="font-family:'Syne',sans-serif">JobTrackr</span>
+      <span class="text-xs text-base-content/40 font-medium ml-1">Application Tracker</span>
+    </div>
+
+    <!-- Add Job button -->
+    <div class="flex-none">
+      <button class="btn btn-primary btn-sm gap-2 shadow-lg shadow-primary/30" onclick="document.getElementById('add_modal').showModal()">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+        </svg>
+        Add Job
+      </button>
+    </div>
+  </div>
+
+  <!-- ── Main Content ── -->
+  <main class="max-w-6xl mx-auto w-full px-4 sm:px-6 py-10 pb-20">
+
+    <!-- Dashboard Title -->
+    <h1 class="text-2xl font-extrabold tracking-tight mb-6" style="font-family:'Syne',sans-serif">
+      My <span class="text-primary">Dashboard</span>
+    </h1>
+
+    <!-- Stats Grid -->
+    <div class="grid grid-cols-3 gap-4 mb-10" id="stats-grid">
+      <div class="stat-card card bg-base-100 border border-base-content/10 shadow-md overflow-hidden">
+        <div class="stat-topbar bg-gradient-to-r from-primary to-purple-400 h-1 w-full"></div>
+        <div class="card-body p-5 relative">
+          <p class="text-xs font-bold uppercase tracking-widest text-base-content/40">Total Applied</p>
+          <p class="text-4xl font-extrabold mt-1" id="count-total" style="font-family:'Syne',sans-serif">0</p>
+          <span class="absolute bottom-4 right-5 text-3xl opacity-10 select-none">📋</span>
+        </div>
+      </div>
+      <div class="stat-card card bg-base-100 border border-base-content/10 shadow-md overflow-hidden">
+        <div class="stat-topbar bg-gradient-to-r from-success to-emerald-300 h-1 w-full"></div>
+        <div class="card-body p-5 relative">
+          <p class="text-xs font-bold uppercase tracking-widest text-base-content/40">Interview</p>
+          <p class="text-4xl font-extrabold mt-1 text-success" id="count-interview" style="font-family:'Syne',sans-serif">0</p>
+          <span class="absolute bottom-4 right-5 text-3xl opacity-10 select-none">🤝</span>
+        </div>
+      </div>
+      <div class="stat-card card bg-base-100 border border-base-content/10 shadow-md overflow-hidden">
+        <div class="stat-topbar bg-gradient-to-r from-error to-rose-300 h-1 w-full"></div>
+        <div class="card-body p-5 relative">
+          <p class="text-xs font-bold uppercase tracking-widest text-base-content/40">Rejected</p>
+          <p class="text-4xl font-extrabold mt-1 text-error" id="count-rejected" style="font-family:'Syne',sans-serif">0</p>
+          <span class="absolute bottom-4 right-5 text-3xl opacity-10 select-none">❌</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section Header -->
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-lg font-extrabold tracking-tight" style="font-family:'Syne',sans-serif">Available Jobs</h2>
+      <div class="badge badge-primary badge-outline font-semibold" id="jobs-count-badge">0 jobs</div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs tabs-boxed bg-base-100 border border-base-content/10 w-fit p-1 mb-7 gap-1">
+      <button class="tab tab-active font-semibold text-sm" data-tab="all">All</button>
+      <button class="tab font-semibold text-sm" data-tab="interview">Interview</button>
+      <button class="tab font-semibold text-sm" data-tab="rejected">Rejected</button>
+    </div>
+
+    <!-- Cards Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" id="cards-container"></div>
+
+  </main>
+
+  <!-- ── Add Job Modal ── -->
+  <dialog id="add_modal" class="modal modal-bottom sm:modal-middle">
+    <div class="modal-box bg-base-200 border border-base-content/10 w-full max-w-lg">
+      <h3 class="font-extrabold text-lg mb-5" style="font-family:'Syne',sans-serif">Add New Job</h3>
+
+      <div class="flex flex-col gap-3">
+        <div class="form-control">
+          <label class="label pb-1"><span class="label-text text-xs font-semibold uppercase tracking-wider">Company</span></label>
+          <input id="input-company" type="text" placeholder="e.g. Acme Corp" class="input input-bordered input-sm bg-base-100 focus:border-primary" />
+        </div>
+        <div class="form-control">
+          <label class="label pb-1"><span class="label-text text-xs font-semibold uppercase tracking-wider">Position</span></label>
+          <input id="input-position" type="text" placeholder="e.g. Frontend Developer" class="input input-bordered input-sm bg-base-100 focus:border-primary" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="form-control">
+            <label class="label pb-1"><span class="label-text text-xs font-semibold uppercase tracking-wider">Location</span></label>
+            <input id="input-location" type="text" placeholder="e.g. Remote" class="input input-bordered input-sm bg-base-100 focus:border-primary" />
+          </div>
+          <div class="form-control">
+            <label class="label pb-1"><span class="label-text text-xs font-semibold uppercase tracking-wider">Type</span></label>
+            <select id="input-type" class="select select-bordered select-sm bg-base-100 focus:border-primary">
+              <option>Full-time</option>
+              <option>Part-time</option>
+              <option>Contract</option>
+              <option>Internship</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-control">
+          <label class="label pb-1"><span class="label-text text-xs font-semibold uppercase tracking-wider">Salary Range</span></label>
+          <input id="input-salary" type="text" placeholder="e.g. $80,000 – $120,000" class="input input-bordered input-sm bg-base-100 focus:border-primary" />
+        </div>
+        <div class="form-control">
+          <label class="label pb-1"><span class="label-text text-xs font-semibold uppercase tracking-wider">Description</span></label>
+          <textarea id="input-desc" rows="3" placeholder="Brief job description..." class="textarea textarea-bordered textarea-sm bg-base-100 focus:border-primary resize-none"></textarea>
+        </div>
+      </div>
+
+      <div class="modal-action mt-6 gap-2">
+        <button class="btn btn-ghost btn-sm" onclick="document.getElementById('add_modal').close()">Cancel</button>
+        <button class="btn btn-primary btn-sm" onclick="addJob()">Add Job</button>
+      </div>
+    </div>
+    <form method="dialog" class="modal-backdrop"><button>close</button></form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

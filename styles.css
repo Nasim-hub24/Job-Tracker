@@ -1,0 +1,181 @@
+/* ── Google Fonts Setup ── */
+body { font-family: 'DM Sans', sans-serif; }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: oklch(var(--bc) / 0.15); border-radius: 99px; }
+
+/* ── Navbar brand gradient text ── */
+.navbar-brand {
+  background: linear-gradient(135deg, oklch(var(--p)) 0%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Stat cards hover lift ── */
+.stat-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px -4px oklch(var(--p) / 0.18);
+  border-color: oklch(var(--p) / 0.35) !important;
+}
+
+/* ── Tabs (DaisyUI override for active style) ── */
+.tabs-boxed .tab.tab-active {
+  background-color: oklch(var(--p));
+  color: oklch(var(--pc));
+  box-shadow: 0 2px 12px oklch(var(--p) / 0.35);
+  border-radius: 6px;
+}
+.tabs-boxed .tab:hover:not(.tab-active) {
+  background-color: oklch(var(--b2));
+  border-radius: 6px;
+}
+
+/* ── Job Card ── */
+.job-card {
+  animation: fadeUp 0.35s ease both;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.job-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 36px -4px oklch(0 0 0 / 0.4);
+  border-color: oklch(var(--p) / 0.4) !important;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Status badge variants ── */
+.status-not-applied {
+  background-color: oklch(var(--b2));
+  color: oklch(var(--bc) / 0.5);
+  border: 1px solid oklch(var(--bc) / 0.12);
+}
+.status-interview {
+  background-color: oklch(var(--su) / 0.12);
+  color: oklch(var(--su));
+  border: 1px solid oklch(var(--su) / 0.25);
+}
+.status-rejected {
+  background-color: oklch(var(--er) / 0.12);
+  color: oklch(var(--er));
+  border: 1px solid oklch(var(--er) / 0.25);
+}
+
+/* ── Action buttons ── */
+.btn-interview-action {
+  flex: 1;
+  background-color: oklch(var(--su) / 0.12);
+  color: oklch(var(--su));
+  border: 1px solid oklch(var(--su) / 0.3);
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 8px 0;
+  cursor: pointer;
+  transition: all 0.18s;
+  font-family: 'DM Sans', sans-serif;
+  letter-spacing: 0.02em;
+}
+.btn-interview-action:hover,
+.btn-interview-action.active {
+  background-color: oklch(var(--su));
+  color: oklch(var(--suc));
+  border-color: oklch(var(--su));
+}
+
+.btn-rejected-action {
+  flex: 1;
+  background-color: oklch(var(--er) / 0.12);
+  color: oklch(var(--er));
+  border: 1px solid oklch(var(--er) / 0.3);
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 8px 0;
+  cursor: pointer;
+  transition: all 0.18s;
+  font-family: 'DM Sans', sans-serif;
+  letter-spacing: 0.02em;
+}
+.btn-rejected-action:hover,
+.btn-rejected-action.active {
+  background-color: oklch(var(--er));
+  color: oklch(var(--erc));
+  border-color: oklch(var(--er));
+}
+
+/* ── Delete button ── */
+.delete-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: oklch(var(--bc) / 0.3);
+  width: 30px; height: 30px;
+  border-radius: 7px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: color 0.15s, background 0.15s;
+}
+.delete-btn:hover {
+  color: oklch(var(--er));
+  background: oklch(var(--er) / 0.12);
+}
+
+/* ── Empty state ── */
+.empty-state {
+  grid-column: 1 / -1;
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; text-align: center;
+  padding: 64px 24px;
+  border: 1.5px dashed oklch(var(--bc) / 0.15);
+  border-radius: 14px;
+  background: oklch(var(--b1));
+}
+
+/* ── Toast ── */
+.toast-msg {
+  position: fixed;
+  bottom: 28px; right: 28px;
+  z-index: 9999;
+  background: oklch(var(--b1));
+  border: 1px solid oklch(var(--bc) / 0.12);
+  border-radius: 10px;
+  padding: 12px 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  box-shadow: 0 8px 32px oklch(0 0 0 / 0.35);
+  animation: slideIn 0.25s ease, fadeOut 0.3s ease 2.5s forwards;
+  display: flex; align-items: center; gap: 8px;
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeOut {
+  to { opacity: 0; pointer-events: none; }
+}
+
+/* ── Responsive tweaks ── */
+@media (max-width: 640px) {
+  #stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  #stats-grid .stat-card:first-child {
+    grid-column: 1 / -1;
+  }
+  .tabs {
+    width: 100%;
+  }
+  .tabs .tab {
+    flex: 1;
+    text-align: center;
+  }
+}
